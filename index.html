@@ -1,0 +1,415 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love... CHUCHA ❤️</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(#050510,#180016);color:#fff;overflow-x:hidden}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
+h1{font-size:2.4rem;color:#ff7aa8}
+button{padding:14px 28px;border:none;border-radius:30px;background:#ff4f8b;color:#fff;font-size:1rem;cursor:pointer}
+#letter{display:none;max-width:800px;margin:30px auto;padding:20px;line-height:1.8}
+.star{position:fixed;width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{from{opacity:.2}to{opacity:1}}
+.heart{
+  position:fixed;
+  color:#ff4d88;
+  font-size:20px;
+  animation:floatUp 8s linear infinite;
+  pointer-events:none;
+  opacity:.8;
+}
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(100vh) scale(.6);
+    opacity:0;
+  }
+  20%{
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-120vh) scale(1.3);
+    opacity:0;
+  }
+}
+.moon{
+position:absolute;
+top:60px;
+right:40px;
+width:120px;
+height:120px;
+border-radius:50%;
+background:#fff;
+box-shadow:
+0 0 30px white,
+0 0 60px white,
+0 0 100px #d8d8ff;
+opacity:.95;
+}
+
+.petal{
+position:fixed;
+top:-30px;
+color:#ff5b8f;
+font-size:22px;
+pointer-events:none;
+animation:fall 8s linear infinite;
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-10vh) rotate(0deg);
+opacity:0;
+}
+
+10%{
+opacity:1;
+}
+
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+#gallery img{
+
+transition:.5s;
+cursor:pointer;
+
+}
+
+#gallery img:hover{
+
+transform:scale(1.08);
+
+}
+#reasons{
+
+margin-top:50px;
+
+}
+
+.card{
+
+background:rgba(255,255,255,.08);
+
+padding:18px;
+
+margin:18px auto;
+
+width:90%;
+
+max-width:500px;
+
+border-radius:18px;
+
+backdrop-filter:blur(10px);
+
+transition:.5s;
+
+}
+
+.card:hover{
+
+transform:scale(1.05);
+
+background:rgba(255,105,180,.25);
+
+}
+
+#final{
+
+margin-top:50px;
+
+animation:fadeIn 2s;
+
+}
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+transform:translateY(50px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+</style>
+</head>
+<body>
+<div class="hero" id="hero">
+  <div class="moon"></div>
+<h1>For My Love... CHUCHA ❤️</h1>
+<p>Some stories don't need hundreds of pages... they just need one honest heart.</p>
+<button onclick="openLetter()">✨ Click To Enter My Heart ✨</button>
+</div>
+
+<div id="letter">
+<h2>💖 My Love... CHUCHA 💖</h2>
+
+<p id="typewriter"></p>
+
+<br>
+
+<button onclick="showGallery()">
+📸 Our Memories ❤️
+</button>
+
+<div id="gallery" style="display:none; margin-top:25px;">
+
+<img src="photo1.jpg" width="250" style="border-radius:20px;margin:10px;">
+
+<img src="photo2.jpg" width="250" style="border-radius:20px;margin:10px;">
+
+<img src="photo3.jpg" width="250" style="border-radius:20px;margin:10px;">
+<hr style="margin-top:40px;border:1px solid #ff5b8f;">
+
+<h2 style="color:#ff8ab5;">
+No matter what happened yesterday...
+</h2>
+
+<h3>
+I still choose you today,
+tomorrow,
+and forever. ❤️
+</h3>
+
+<h2>
+Forever Yours,
+Heer ❤️
+</h2>
+<div id="reasons">
+
+<h2>💖 100 Reasons Why I'll Always Choose You 💖</h2>
+
+<div id="reasonBox" class="card">
+Click the button below ❤️
+</div>
+
+<br>
+
+<button onclick="nextReason()">
+❤️ Show Me A Reason ❤️
+</button>
+
+
+</div>
+
+<br><br>
+
+<button onclick="finalMessage()">
+❤️ One Last Surprise ❤️
+</button>
+
+<div id="final" style="display:none;">
+
+<h1>My Love... CHUCHA ❤️</h1>
+
+<p style="font-size:22px;line-height:1.8">
+
+If I could erase every misunderstanding,
+I would.
+
+If I could hug you right now
+I would never let go.
+
+The past cannot be changed...
+
+But our future is still waiting for us.
+
+I don't want a perfect story.
+
+I only want OUR story.
+
+Forever...
+Always...
+Yours,
+
+❤️ HEER ❤️
+
+</p>
+
+</div>
+</div>
+</div>
+
+<audio id="music" controls style="position:fixed;bottom:15px;left:15px">
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+for(let i=0;i<120;i++){
+ let s=document.createElement('div');
+ s.className='star';
+ s.style.left=Math.random()*100+'vw';
+ s.style.top=Math.random()*100+'vh';
+ s.style.animationDelay=(Math.random()*2)+'s';
+ document.body.appendChild(s);
+}
+setInterval(function(){
+
+    let heart=document.createElement("div");
+
+    heart.className="heart";
+
+    heart.innerHTML="❤";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=(20+Math.random()*25)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+
+},500);
+function openLetter(){
+ document.getElementById('hero').style.display='none';
+ document.getElementById('letter').style.display='block';
+ let m = document.getElementById
+ typeWriter();
+ ('music');
+ if(m) m.play().catch(()=>{});
+}
+const message =
+`My Love... CHUCHA ❤️
+
+""I'm sorry...
+
+Maybe I can't change the past...
+
+But I promise I will never stop loving you.
+
+You're my peace,
+my safe place,
+my favourite person,
+and the most beautiful chapter of my life.
+
+No misunderstanding...
+No distance...
+No bad day...
+
+will ever make me stop choosing YOU.
+
+Forever Yours,
+❤️ Heer ❤️`;
+
+let i = 0;
+
+function typeWriter(){
+
+if(i < message.length){
+
+document.getElementById("typewriter").innerHTML += message.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,40);
+
+}
+""
+}
+
+function showGallery(){
+
+document.getElementById("gallery").style.display="block";
+
+}
+setInterval(function(){
+
+let petal=document.createElement("div");
+
+petal.className="petal";
+
+petal.innerHTML="🌹";
+
+petal.style.left=Math.random()*100+"vw";
+
+petal.style.fontSize=(20+Math.random()*20)+"px";
+
+document.body.appendChild(petal);
+
+setTimeout(function(){
+
+petal.remove();
+
+},8000);
+
+},700);
+function finalMessage(){
+
+document.getElementById("final").style.display="block";
+
+window.scrollTo({
+
+top:document.body.scrollHeight,
+
+behavior:"smooth"
+
+});
+
+}
+const reasons=[
+
+"❤️ Because your smile feels like home.",
+"❤️ Because you make my world brighter.",
+"❤️ Because your hugs heal my soul.",
+"❤️ Because your voice calms me.",
+"❤️ Because your happiness matters to me.",
+"❤️ Because you are my safe place.",
+"❤️ Because your eyes make me forget everything.",
+"❤️ Because your laugh is my favorite sound.",
+"❤️ Because every moment with you is special.",
+"❤️ Because you understand me.",
+"❤️ Because you support me.",
+"❤️ Because you inspire me.",
+"❤️ Because you're kind.",
+"❤️ Because you respect me.",
+"❤️ Because your hugs fix everything.",
+"❤️ Because you make ordinary moments beautiful.",
+"❤️ Because I trust you.",
+"❤️ Because you're my comfort.",
+"❤️ Because I can be myself with you.",
+"❤️ Because I'd still choose you."
+
+];
+
+let currentReason=0;
+
+function nextReason(){
+
+if(currentReason<reasons.length){
+
+document.getElementById("reasonBox").innerHTML=
+"<h3>"+reasons[currentReason]+"</h3>";
+
+currentReason++;
+
+}else{
+
+document.getElementById("reasonBox").innerHTML=
+"<h2>❤️ There are still 80 more reasons... but the biggest one is simply because YOU are YOU. ❤️</h2>";
+
+}
+
+}
+</script>
+</body>
+</<html>
